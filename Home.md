@@ -25,5 +25,3 @@ Java 17, JMeter 5.6.3, Maven 3.8+ (build only).
 
 [GitHub](https://github.com/sagaraggarwal86/jmx-version-control-system) · [Maven Central](https://central.sonatype.com/artifact/io.github.sagaraggarwal86/jmx-version-control-system) · [Releases](https://github.com/sagaraggarwal86/jmx-version-control-system/releases) · [Issues](https://github.com/sagaraggarwal86/jmx-version-control-system/issues) · [License](https://github.com/sagaraggarwal86/jmx-version-control-system/blob/main/LICENSE)
 =======
-Welcome to the jmx-version-control-system wiki!
->>>>>>> 8bd0d1829fc3065035d0e0febb762f211035e931
