@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # JVCS — JMX Version Control System
 
 A lightweight JMeter plugin that auto-snapshots your test plans on every save, keeps a linear version history, and lets you roll back with one click. A persistent undo stack that survives across JMeter sessions.
