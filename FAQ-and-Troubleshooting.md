@@ -74,6 +74,39 @@ All versions except the latest are frozen, and you're at max retention. Nothing 
 
 Some files couldn't be moved to the new location (permissions, disk full). JVCS handles this per-file — successfully moved files are at the new location, failed ones stay at the old location. Check the JMeter log for details on which files failed.
 
+**`UnsupportedClassVersionError` on startup**
+
+Your Java is older than 17. If you control the system Java, upgrade it. If you don't (locked corporate machine, shared build server), use a portable Java 17 — see below.
+
+---
+
+## Using a Portable Java 17
+
+For when your system Java is too old and you can't change it. No installer, no admin rights, your system Java stays untouched.
+
+1. **Download Java 17** — JDK, portable `.zip` for Windows or `.tar.gz` for Linux/macOS. Any OpenJDK build works: [Adoptium](https://adoptium.net/temurin/releases/?version=17&package=jdk), [Zulu](https://www.azul.com/downloads/), or [Corretto](https://aws.amazon.com/corretto/). Make sure the version is 17 — provider pages often default to a newer one.
+2. **Unzip anywhere you own** — e.g. `C:\Users\<you>\jdk` or `~/jdk`. The archive usually extracts to something like `jdk-17.0.10+7`; either rename it to `jdk` or use its actual name in the paths below. Verify there's a `bin/` folder inside.
+3. **Edit the JMeter launch script** in `<JMETER_HOME>/bin/` — `jmeter.bat` on Windows, `jmeter.sh` on Linux/macOS — and add two lines near the top.
+
+   **Windows**, just after `@echo off`:
+   ```batch
+   set JAVA_HOME=C:\Users\<you>\jdk
+   set PATH=%JAVA_HOME%\bin;%PATH%
+   ```
+
+   **Linux / macOS**, just after the `#!/usr/bin/env bash` line:
+   ```bash
+   export JAVA_HOME="$HOME/jdk"
+   export PATH="$JAVA_HOME/bin:$PATH"
+   ```
+   On macOS, use `$HOME/jdk/Contents/Home` — macOS tucks Java into a `Contents/Home` subfolder.
+
+4. **Verify.** Start JMeter → Help → About Apache JMeter. The Java version should read 17.x.
+
+These lines only take effect inside this script, so other apps keep using your system Java. If you upgrade JMeter later, add the lines again to the new script.
+
+On macOS, if Java is blocked by Gatekeeper: `xattr -r -d com.apple.quarantine ~/jdk`.
+
 ---
 
 ## Debug Logging
